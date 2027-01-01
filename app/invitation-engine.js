@@ -1,5 +1,5 @@
 // Animasi undangan (buku, tarik rumbai, kelopak, slider, musik). Dipanggil sekali setelah React menampilkan markup.
-export default function startInvitation() {
+export default function startInvitation({ tvri = false } = {}) {
 document.body.classList.add('locked');
 {
 // selalu mulai dari sampul: tanpa memulihkan posisi gulir atau halaman dari cache 'kembali'
@@ -68,6 +68,7 @@ async function bake(svg,w,h){
 /* ---------- content ---------- */
 // foto kisah: simpan sebagai kisah01.jpg … kisah10.jpg di folder yang sama; yang belum ada tampil sebagai bingkai kosong
 const PH=[['kisah01.jpg','Berawal dari satu sapa.'],['kisah02.jpg','Semarang–Boyolali, jarak yang mendekatkan.'],['kisah03.jpg','Jauh di mata, dekat dalam doa.'],['kisah04.jpg','31 Mei 2026, kami memilih serius.'],['kisah05.jpg','Dalam air mata, kami dipulihkan.'],['kisah06.jpg','Satu gereja, bukan kebetulan.'],['kisah07.jpg','Belajar saling mengenal, bersama restu orang tua.'],['kisah08.jpg','Mukjizat-Nya nyata dalam pekerjaan kami.'],['kisah09.jpg','Sederhana, mandiri, sepenuh hati.'],['kisah10.jpg','Setahun berjumpa, selamanya bersama.']];
+if(tvri)PH[7][1]='Meski LDR karena pekerjaan, bukan halangan.';
 $('#phc').innerHTML=PH.map(([f,c],i)=>`<div class="it"><figure class="ph3" style="margin:0"><div class="slot"><b>${i+1}</b>Foto menyusul<img src="${f}" alt="${c}" onerror="this.remove()"></div><p>${c}</p></figure></div>`).join('')+`<button class="nav p" aria-label="Foto sebelumnya">‹</button><button class="nav n" aria-label="Foto berikutnya">›</button>`;
 $('#dots').innerHTML=PH.map((_,i)=>`<button aria-label="Foto ${i+1}"></button>`).join('');
 
@@ -127,16 +128,16 @@ const WA='';// isi nomor WhatsApp format 628xxxxxxxxxx; kosong = pesan disalin s
 const ARTIFACT='https://claude.ai/artifact/6o5NqaEGRgZ7xSJXqDzNYF';
 const isArt=/claude/i.test(location.hostname);
 const cap=t=>t.replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());
-const guestName=()=>{let n=new URLSearchParams(location.search).get('to')||'';
+const guestName=()=>{let n=new URLSearchParams(location.search).get('to')||(tvri?'Tim Berita TVRI Jawa Tengah':'');
   if(!n){try{const h=decodeURIComponent(location.hash.slice(1));if(h&&h!=='buat-link')n=cap(h.replace(/-/g,' '))}catch(e){}}
   return n.replace(/\s+/g,' ').trim().slice(0,60)};
 const showGuest=()=>{const n=guestName();$('#gname').textContent=n||'Bapak/Ibu/Saudara/i';
   const y=n?`Halo Kenedy & Fera, saya ${n} ingin mengonfirmasi: saya akan hadir di pemberkatan nikah pada 22 Januari 2027.`:'Halo Kenedy & Fera, saya ingin mengonfirmasi: saya akan hadir di pemberkatan nikah pada 22 Januari 2027.';
   const t=n?`Halo Kenedy & Fera, saya ${n} ingin mengonfirmasi: mohon maaf, saya belum dapat hadir di pemberkatan nikah pada 22 Januari 2027. Doa terbaik untuk kalian.`:'Halo Kenedy & Fera, mohon maaf, saya belum dapat hadir di pemberkatan nikah pada 22 Januari 2027. Doa terbaik untuk kalian.';
-  [['rY',y],['rN',t]].forEach(([id,m])=>{const a=$('#'+id);a.dataset.m=m;if(WA){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener'}});};
+  if(!tvri)[['rY',y],['rN',t]].forEach(([id,m])=>{const a=$('#'+id);a.dataset.m=m;if(WA){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener'}});};
 showGuest();addEventListener('hashchange',showGuest);
-if(!WA){$('#rsub').textContent='Ketuk salah satu untuk konfirmasi kehadiran ya';}
-['rY','rN'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(WA)return;e.preventDefault();copyText(e.currentTarget.dataset.m,'Pesan disalin, kirim ke Kenedy atau Fera ya')}));
+if(!WA&&!tvri){$('#rsub').textContent='Ketuk salah satu untuk konfirmasi kehadiran ya';}
+if(!tvri)['rY','rN'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(WA)return;e.preventDefault();copyText(e.currentTarget.dataset.m,'Pesan disalin, kirim ke Kenedy atau Fera ya')}));
 $('#goDown').onclick=()=>$('#ayat').scrollIntoView({behavior:'smooth'});
 if(new URLSearchParams(location.search).has('buat-link')||location.hash==='#buat-link')location.replace('/admin');
 
@@ -244,7 +245,7 @@ const up=()=>{if(py==null)return;py=null;if(moved<8||moved>PH_*.3)finish();else 
 tas.addEventListener('pointerup',up);tas.addEventListener('pointercancel',up);
 
 /* ---------- countdown ---------- */
-const T=new Date('2027-01-22T10:00:00+07:00').getTime();
+const T=new Date(tvri?'2027-01-22T00:00:00+07:00':'2027-01-22T10:00:00+07:00').getTime();
 const cd=$('#cd');const p2=n=>String(n).padStart(2,'0');
 const cdt=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;
   cd.innerHTML=s+d===0?'Hari bahagia telah tiba':`${d} <small>hari</small><span class="d">·</span>${p2(Math.floor(s/3600))} <small>jam</small><span class="d">·</span>${p2(Math.floor(s%3600/60))} <small>menit</small><span class="d">·</span>${p2(s%60)} <small>detik</small>`};
@@ -257,6 +258,6 @@ async function copyText(txt,ok){
   try{await navigator.clipboard.writeText(txt);toast(ok)}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
     let r=false;try{r=document.execCommand('copy')}catch(_){}ta.remove();toast(r?ok:'Gagal menyalin, salin manual')}}
-$('#copy').onclick=()=>copyText(ADDR,'Alamat disalin');
+if(!tvri)$('#copy').onclick=()=>copyText(ADDR,'Alamat disalin');
 }
 }

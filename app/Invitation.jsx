@@ -2,13 +2,13 @@
 import { useEffect, useRef } from 'react';
 import startInvitation from './invitation-engine';
 
-export default function Invitation() {
+export default function Invitation({ tvri = false }) {
   const started = useRef(false);
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    startInvitation();
-  }, []);
+    startInvitation({ tvri });
+  }, [tvri]);
 
   return (
     <>
@@ -18,7 +18,7 @@ export default function Invitation() {
 <div className="r" id="rb1" style={{width:"46vw",top:"-6vh",left:"-14vw"}} />
 <div className="r" id="rb2" style={{width:"40vw",bottom:"-4vh",right:"-12vw"}} />
 <div id="scene">
-<div className="book" id="book" role="button" tabIndex="0" aria-label="Ketuk buku untuk membuka undangan">
+<div className="book" id="book" role="button" tabIndex="0" aria-label="Ketuk buku untuk membuka">
 <div className="bk">
 <div className="pages" />
 <div className="page1"><div><b>{"Kenedy & Fera"}</b><small>22 · 01 · 2027</small></div></div>
@@ -28,7 +28,7 @@ export default function Invitation() {
 </div>
 </div>
 </div>
-<div className="loader" id="loader">{"Menyiapkan undangan… "}<span id="pct">0%</span><i><b id="bar" /></i></div>
+<div className="loader" id="loader">{tvri ? "Menyiapkan… " : "Menyiapkan undangan… "}<span id="pct">0%</span><i><b id="bar" /></i></div>
 <div className="guest" id="guest">Kepada Yth.<b id="gname">Bapak/Ibu/Saudara/i</b></div>
 <div className="hint" id="hint" hidden>Ketuk buku untuk membuka</div>
 </div>
@@ -48,9 +48,9 @@ export default function Invitation() {
 <p className="par fade">{"Putra dari Bapak Nur Machfud & Ibu Suci Purbowati"}</p>
 <div className="amp gt fade">{"&"}</div>
 <h1 className="nm" id="n2" aria-label="Maria Esfera Dyah Untari, S.Tr.I.Kom" />
-<p className="job fade">ASN, TVRI Jawa Tengah</p>
+<p className="job fade">{tvri ? "Pegawai Negeri" : "ASN"}, TVRI Jawa Tengah</p>
 <p className="par fade">{"Putri dari Bapak Damas Riyanto & Ibu Theresina Nunung Haryati"}</p>
-<p className="inv fade">Dengan penuh syukur atas kasih Tuhan, kami ingin berbagi kebahagiaan di hari pemberkatan pernikahan kami bersama orang-orang terdekat.</p>
+<p className="inv fade" style={tvri ? { textAlign: "center" } : undefined}>{tvri ? "Dengan penuh syukur atas kasih Tuhan, kami memberitahukan pemberkatan pernikahan kami." : "Dengan penuh syukur atas kasih Tuhan, kami ingin berbagi kebahagiaan di hari pemberkatan pernikahan kami bersama orang-orang terdekat."}</p>
 <button className="arrow fade" id="goDown" type="button" aria-label="Gulir ke bawah"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="#6e1f2f" strokeWidth="1.5" /></svg></button>
 </div>
 </div>
@@ -67,7 +67,7 @@ export default function Invitation() {
 <div className="paper" id="paper">
 <div className="pf2">
 <img className="cr a" data-o="rose" alt="" /><img className="cr b" data-o="rose" alt="" /><img className="cr c" data-o="rose2" alt="" /><img className="cr d" data-o="rose2" alt="" />
-<div className="dy">Jum'at</div><div className="dd gt">22</div><div className="mo">Januari 2027</div><div className="tm">Pemberkatan Nikah · 10.00 WIB</div>
+<div className="dy">Jum'at</div><div className="dd gt">22</div><div className="mo">Januari 2027</div><div className="tm">{tvri ? "Pemberkatan Nikah" : "Pemberkatan Nikah · 10.00 WIB"}</div>
 </div>
 </div>
 <div className="roll" id="roll">
@@ -78,10 +78,13 @@ export default function Invitation() {
 </div>
 <div data-r="">
 <div className="cd" id="cd">{"— "}<small>hari</small></div>
+{!tvri && (
 <div className="btns"><a className="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pemberkatan%20Nikah%20Kenedy%20%26%20Fera&dates=20270122T030000Z/20270122T050000Z&location=Ruang%20EK4%2C%20GMS%20Semarang%2C%20Jl.%20Madukoro%20Raya%20No.8%20Kav.1%2C%20Semarang&details=Intimate%20Holy%20Matrimony%20Kenedy%20%26%20Fera%20%E2%80%94%20https%3A%2F%2Fmaps.app.goo.gl%2FNtyGhcpEHaGk5mFE9">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" /></svg>Add to Calendar</a></div>
+)}
 </div>
 </section>
+{!tvri && (<>
 <section id="acara">
 <i className="rose" data-k="-.12" style={{width:"110px",right:"-44px",top:"10px"}}><span><img data-o="rose" alt="" /></span></i>
 <div data-r=""><h2 className="bi">Acara</h2><p className="sub bi tutup"><b>(Acara ini Tertutup-Sederhana)</b>Dikarenakan keterbatasan tempat dan konsep intimate, maka undangan ini khusus bagi tamu perwakilan relasi terdekat kami.</p></div>
@@ -96,12 +99,14 @@ export default function Invitation() {
 <a className="btn" href="https://maps.app.goo.gl/NtyGhcpEHaGk5mFE9" target="_blank" rel="noopener">Lihat Lokasi</a>
 </div>
 </section>
+</>)}
 <section id="kisah">
 <i className="rose" data-k=".14" style={{width:"120px",left:"-50px",top:"60px"}}><span><img data-o="rose2" alt="" /></span></i>
 <div data-r=""><h2 className="bi">Kisah Kami</h2><p className="sub bi">Potongan kecil perjalanan kami</p></div>
 <div className="car" id="phc" style={{"--h":"calc(min(70vw,300px) * 1.25 + 82px)","--w":"min(70vw,300px)"}} data-r="" />
 <div className="dots" id="dots" />
 </section>
+{!tvri && (<>
 <section id="intimate">
 <div className="rcard" data-r="">
 <img className="bloom l" data-o="rose" alt="" /><img className="bloom r" data-o="rose" alt="" />
@@ -143,17 +148,25 @@ export default function Invitation() {
 <button className="btn ghost" id="copy" type="button">Salin Alamat</button>
 </div>
 </section>
+</>)}
 <section id="rsvp">
-<div data-r=""><h2 className="bi">Konfirmasi Kehadiran</h2><p className="sub bi" id="rsub">Ketuk salah satu untuk konfirmasi kehadiran ya</p>
+<div data-r="">
+{tvri ? (<>
+<h2 className="bi">Pemberitahuan</h2><p className="sub bi">Pemberkatan secara Intimate (Tidak Perlu Hadir)</p>
+<div className="evd"><span>Jum'at</span><b>22</b><span>Januari<br />2027</span></div>
+<h2 className="bi">IG Streaming</h2>
+</>) : (<>
+<h2 className="bi">Konfirmasi Kehadiran</h2><p className="sub bi" id="rsub">Ketuk salah satu untuk konfirmasi kehadiran ya</p>
 <div className="btns"><a className="btn" id="rY" href="#" role="button">Saya hadir</a><a className="btn ghost" id="rN" href="#" role="button">Berhalangan hadir</a></div>
 <p className="note" id="rnote">Apabila berhalangan hadir, Anda dapat mengikuti siaran langsung pemberkatan kami di Instagram.</p>
+</>)}
 <a className="igc" href="https://www.instagram.com/gaadadekengan/" target="_blank" rel="noopener" aria-label="Tonton siaran langsung di Instagram @gaadadekengan">
 <span className="igh"><span className="igav"><img src="igav.jpg" alt="Foto profil gaadadekengan" /></span>
 <span className="ign"><b>gaadadekengan</b><span className="igst"><span><em>146</em>postingan</span><span><em>4.328</em>pengikut</span><span><em>4.037</em>diikuti</span></span></span></span>
 <span className="igbio"><b>Hanya Orang Biasa✨</b>@kenedy.a.n 🤍 Maria Esfera<br />Akun bagi tamu undangan online<br />Live Streaming Holy Matrimony 22 Januari 2027</span>
 <span className="ighl"><span><img src="ig1.jpg" alt="" />JUALAN</span><span><img src="ig2.jpg" alt="" />JOY✨</span><span><img src="ig3.jpg" alt="" />CPNS✨</span><span><img src="ig4.jpg" alt="" />Jasa Editing</span></span>
 <img className="iggrid" src="iggrid.jpg" alt="Postingan terbaru gaadadekengan" />
-<span className="iglive"><span className="live"><i />LIVE</span>22 Januari 2027 · 10.00 WIB</span>
+<span className="iglive"><span className="live"><i />LIVE</span>22 Januari 2027{!tvri && " · 10.00 WIB"}</span>
 <span className="igb">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" /></svg>Tonton Live di Instagram</span>
 </a></div>
