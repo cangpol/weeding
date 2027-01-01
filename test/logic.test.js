@@ -1,7 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { checkLogin, createSession, validSession } from '../lib/auth.js';
-import { link, newGuest, restore } from '../lib/guests.js';
+import { duplicates, link, load, newGuest, restore } from '../lib/guests.js';
+
+test('data tersimpan rusak tidak dianggap kosong', () => {
+  assert.equal(load(null).broken, false);
+  assert.deepEqual(load('').data.g, []);
+  assert.equal(load('{"g":[').broken, true);
+  assert.equal(load('{"g":5}').broken, true);
+  assert.equal(load('null').broken, true);
+  const ok = load('{"g":[{"id":"a","n":"Ani"}],"base":"x.test"}');
+  assert.equal(ok.broken, false);
+  assert.equal(ok.data.g[0].id, 'a');
+  assert.equal(ok.data.base, 'x.test');
+});
+
+test('nama ganda', () => {
+  const g = (n) => ({ n });
+  assert.deepEqual(duplicates([g('Ani')], [g('ani'), g('Budi'), g('Budi')]), ['ani', 'Budi']);
+  assert.deepEqual(duplicates([g('Ani')], [g('Budi')]), []);
+});
 
 test('login dan sesi', () => {
   delete process.env.ADMIN_PASSWORD;
