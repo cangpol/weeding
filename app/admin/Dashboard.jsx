@@ -123,30 +123,39 @@ export default function Dashboard() {
   // baris yang sedang diubah tetap tampil walau tidak lagi cocok dengan pencarian
   const items = st.g.filter((g) => g.id === editing || (full(g).toLowerCase().includes(q.toLowerCase()) && (filter === 'all' || (filter === 'sent') === !!g.s)));
   const showAdd = adding || !st.g.length;
+  const days = Math.round((new Date(2027, 0, 22) - new Date().setHours(0, 0, 0, 0)) / 864e5);
 
   return (
     <>
       <div className="w">
-        <div className="head">
-          <h1>Dashboard Undangan</h1>
-          <form method="post" action="/api/logout"><button className="btn g s" type="submit">Keluar</button></form>
-        </div>
-        <p className="sub">Daftar tamu Kenedy &amp; Fera. Tiap tamu punya link sendiri yang menampilkan namanya di sampul.</p>
+        <header className="hero">
+          <div className="head">
+            <div>
+              <h1>Kenedy &amp; Fera</h1>
+              <p>Pemberkatan 22 Januari 2027</p>
+              {days > 0 && <p>{days} hari lagi</p>}
+            </div>
+            <form method="post" action="/api/logout"><button className="btn s" type="submit">Keluar</button></form>
+          </div>
+          <p className="prog"><b>{sent}</b> dari {st.g.length} undangan terkirim</p>
+          <div className="bar" aria-hidden="true"><i style={{ width: `${st.g.length ? (sent / st.g.length) * 100 : 0}%` }} /></div>
+        </header>
         {saveFailed && <p className="err" role="alert">Perubahan tidak tersimpan di browser ini. Salin cadangan di Pengaturan.</p>}
 
-        <div className="stats">
-          {[['all', 'Total tamu', st.g.length], ['sent', 'Sudah dikirim', sent], ['wait', 'Belum dikirim', st.g.length - sent]].map(([k, l, v]) => (
-            <button key={k} type="button" className={filter === k ? 'on' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}><b>{v}</b>{l}</button>
-          ))}
-        </div>
-
-        <div className="top">
-          <input type="search" aria-label="Cari nama" placeholder="Cari nama…" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
-          {!!st.g.length && <button className="btn" type="button" aria-expanded={showAdd} onClick={() => setAdding(!adding)}>{adding ? 'Tutup' : '+ Tambah'}</button>}
+        <div className="tools">
+          <div className="top">
+            <input type="search" aria-label="Cari nama" placeholder="Cari nama…" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
+            {!!st.g.length && <button className="btn" type="button" aria-expanded={showAdd} onClick={() => setAdding(!adding)}>{adding ? 'Tutup' : '+ Tambah'}</button>}
+          </div>
+          <div className="seg">
+            {[['all', 'Semua', st.g.length], ['wait', 'Belum', st.g.length - sent], ['sent', 'Terkirim', sent]].map(([k, l, v]) => (
+              <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}>{l} <b>{v}</b></button>
+            ))}
+          </div>
         </div>
 
         {showAdd && (
-          <div className="card">
+          <div className="card add">
             <h2>Tambah tamu</h2>
             <form className="row" onSubmit={add}>
               <select aria-label="Sapaan" value={sapaan} onChange={(e) => setSapaan(e.target.value)}><Options /></select>
@@ -166,8 +175,7 @@ export default function Dashboard() {
 
         <div className="card">
           <div className="top">
-            <h2 style={{ margin: 0, flex: 1 }}>Daftar tamu</h2>
-            <span className="cnt">{items.length} ditampilkan</span>
+            <h2 style={{ margin: 0, flex: 1, whiteSpace: 'nowrap' }}>Daftar tamu</h2>
             <button className="btn g s" type="button" onClick={() => (st.g.length ? copy([...st.g].reverse().map((g) => full(g) + ' : ' + linkOf(g)).join('\n'), 'Semua link disalin') : toast('Daftar kosong'))}>Salin semua link</button>
           </div>
           {!items.length && <div className="empty">{st.g.length ? 'Tidak ada tamu yang cocok.' : 'Belum ada tamu. Tambahkan nama di atas.'}</div>}
@@ -188,7 +196,7 @@ export default function Dashboard() {
               )}
               <div className="acts">
                 {digits(g.p) && <a className="btn s" target="_blank" rel="noopener" href={`https://wa.me/${digits(g.p)}?text=${encodeURIComponent(messageOf(g))}`} onClick={() => patch(g.id, { s: true })}>Kirim WA</a>}
-                <button className="btn s g" type="button" onClick={() => copyMessage(g)}>Salin pesan</button>
+                <button className={digits(g.p) ? 'btn s g' : 'btn s'} type="button" onClick={() => copyMessage(g)}>Salin pesan</button>
                 <details className="more">
                   <summary className="btn s g" aria-label={'Menu lain untuk ' + full(g)}>⋯</summary>
                   <div className="acts">
