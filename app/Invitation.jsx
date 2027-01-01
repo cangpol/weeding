@@ -45,11 +45,11 @@ export default function Invitation({ tvri = false }) {
 <div className="emb fade"><img data-o="ring" alt="" /></div>
 <h1 className="nm" id="n1" aria-label="Kenedy Abednico Natanael, S.Kom" />
 <p className="job fade">Software Developer, Universitas Pignatelli Triputra</p>
-<p className="par fade">{"Putra dari Bapak Nur Machfud & Ibu Suci Purbowati"}</p>
+<p className="par fade">{"Putra dari Bapak Nur Machfud, S.Pd. & Ibu Soetji Purbowati, S.Pd."}</p>
 <div className="amp gt fade">{"&"}</div>
 <h1 className="nm" id="n2" aria-label="Maria Esfera Dyah Untari, S.Tr.I.Kom" />
 <p className="job fade">{tvri ? "Pegawai Negeri" : "ASN"}, TVRI Jawa Tengah</p>
-<p className="par fade">{"Putri dari Bapak Damas Riyanto & Ibu Theresina Nunung Haryati"}</p>
+<p className="par fade">{"Putri dari Bapak Dr. Ir. Damas Riyanto, M.Sc. & Ibu Theresina Nunung Haryati, S.Pd."}</p>
 <p className="inv fade" style={tvri ? { textAlign: "center" } : undefined}>{tvri ? "Dengan penuh syukur atas kasih Tuhan, kami memberitahukan pemberkatan pernikahan kami." : "Dengan penuh syukur atas kasih Tuhan, kami ingin berbagi kebahagiaan di hari pemberkatan pernikahan kami bersama orang-orang terdekat."}</p>
 <button className="arrow fade" id="goDown" type="button" aria-label="Gulir ke bawah"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="#6e1f2f" strokeWidth="1.5" /></svg></button>
 </div>
@@ -180,7 +180,7 @@ export default function Invitation({ tvri = false }) {
 <h2 className="bi">Terima kasih atas doa restu Anda</h2>
 <p className="sub bi" style={{margin:"14px auto 22px",maxWidth:"30ch"}}>Kami yang berbahagia secara intimate ingin berbagi kebahagiaan</p>
 <div className="sig gt bi">{"Kenedy & Fera"}</div>
-<p className="fam bi">Keluarga besar<br /><b>{"Bapak Nur Machfud & Ibu Suci Purbowati"}</b><br />{"&"}<br /><b>{"Bapak Damas Riyanto & Ibu Theresina Nunung Haryati"}</b></p>
+<p className="fam bi">Keluarga besar<br /><b>{"Bapak Nur Machfud, S.Pd. & Ibu Soetji Purbowati, S.Pd."}</b><br />{"&"}<br /><b>{"Bapak Dr. Ir. Damas Riyanto, M.Sc. & Ibu Theresina Nunung Haryati, S.Pd."}</b></p>
 </div>
 </section>
 </main>
